@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Look What My Program Does - Infographic</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-dark: #0A0F1C;
+            --bg-card: #131C31;
+            --neon-green: #00FF88;
+            --neon-blue: #00D2FF;
+            --neon-purple: #B200FF;
+            --danger: #FF3B30;
+            --text-light: #F8FAFC;
+            --text-muted: #94A3B8;
+        }
+
+        body {
+            margin: 0;
+            padding: 40px;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            justify-content: center;
+        }
+
+        .infographic-wrapper {
+            width: 900px;
+            background: linear-gradient(145deg, #0A0F1C 0%, #0D1425 100%);
+            border: 1px solid #1E293B;
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 0 80px rgba(0, 210, 255, 0.1);
+        }
+
+        /* HEADER */
+        .header { text-align: center; margin-bottom: 50px; }
+        .header h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 50px;
+            margin: 0;
+            background: linear-gradient(90deg, var(--neon-blue), var(--neon-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .header p { font-size: 20px; color: var(--text-muted); margin-top: 15px; }
+
+        /* POR QUÉ VALE LA PENA (BENEFICIOS) */
+        .value-section {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 35px;
+            margin-bottom: 40px;
+            border-left: 5px solid var(--neon-purple);
+        }
+        .value-section h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            color: var(--neon-purple);
+            margin: 0 0 20px 0;
+            font-size: 28px;
+        }
+        .value-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        .value-box { text-align: left; }
+        .value-box i { font-size: 30px; color: var(--text-light); margin-bottom: 15px; }
+        .value-box h3 { margin: 0 0 10px 0; font-size: 18px; color: var(--text-light); }
+        .value-box p { margin: 0; font-size: 14px; color: var(--text-muted); line-height: 1.5; }
+
+        /* CÓMO ES SEGURO */
+        .security-section {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        .sec-card {
+            flex: 1;
+            background: rgba(0, 210, 255, 0.03);
+            border: 1px solid rgba(0, 210, 255, 0.2);
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        .sec-card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0, 210, 255, 0.1); }
+        .sec-card i { font-size: 40px; color: var(--neon-blue); margin-bottom: 20px; }
+        .sec-card h3 { font-family: 'Space Grotesk', sans-serif; margin: 0 0 15px 0; font-size: 22px; }
+        .sec-card p { margin: 0; font-size: 14px; color: var(--text-muted); line-height: 1.6; }
+
+        /* COMPARATIVA SÍ / NO */
+        .comparison-title {
+            text-align: center;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 32px;
+            margin-bottom: 30px;
+            color: #FFF;
+        }
+        .compare-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        .compare-col {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 30px;
+        }
+        .col-yes { border-top: 5px solid var(--neon-green); }
+        .col-no { border-top: 5px solid var(--danger); }
+        
+        .compare-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        .compare-header i { font-size: 35px; }
+        .col-yes .compare-header i { color: var(--neon-green); }
+        .col-no .compare-header i { color: var(--danger); }
+        .compare-header h2 { margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 26px; }
+
+        .compare-list { list-style: none; padding: 0; margin: 0; }
+        .compare-list li {
+            position: relative;
+            padding-left: 35px;
+            margin-bottom: 20px;
+            font-size: 16px;
+            color: #E2E8F0;
+            line-height: 1.5;
+        }
+        .compare-list i { position: absolute; left: 0; top: 4px; font-size: 18px; }
+        .col-yes .compare-list i { color: var(--neon-green); }
+        .col-no .compare-list i { color: var(--danger); }
+
+        /* FOOTER */
+        .footer {
+            margin-top: 40px;
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #1E293B;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="infographic-wrapper">
+        
+        <div class="header">
+            <h1>Look What My Program Does</h1>
+            <p>The first Image Management System that gives you back your digital identity.</p>
+        </div>
+
+        <div class="value-section">
+            <h2>Why is this project a game-changer?</h2>
+            <div class="value-grid">
+                <div class="value-box">
+                    <i class="fa-solid fa-crown"></i>
+                    <h3>Digital Sovereignty</h3>
+                    <p>Your memories, your rules. Designed so that not even the program creators or network IT admins can spy on your files.</p>
+                </div>
+                <div class="value-box">
+                    <i class="fa-solid fa-bolt"></i>
+                    <h3>Polyglot Performance</h3>
+                    <p>Combines the best of both worlds: the modern security of Python (FastAPI) and the brute force of Go to move heavy files at lightning speed.</p>
+                </div>
+                <div class="value-box">
+                    <i class="fa-solid fa-network-wired"></i>
+                    <h3>Robust Infrastructure</h3>
+                    <p>It's not just code. It's hosted on a fortified network with VLANs and redundant links (EtherChannel) that prevent system downtime.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="security-section">
+            <div class="sec-card">
+                <i class="fa-solid fa-microchip"></i>
+                <h3>AES Cryptography</h3>
+                <p>Uses military-grade standards. AES-ECB protects your passwords, and AES-CBC mutates your photos into unreadable code before touching the hard drive.</p>
+            </div>
+            <div class="sec-card">
+                <i class="fa-solid fa-shield-halved"></i>
+                <h3>Network Isolation</h3>
+                <p>Our servers live in "VLAN 10", locked away from the outside world by a strict firewall and Port Security. Hackers can't get in.</p>
+            </div>
+            <div class="sec-card">
+                <i class="fa-solid fa-user-ninja"></i>
+                <h3>Zero-Knowledge Architecture</h3>
+                <p>No one stores your master keys in plain text. We operate under the "Zero-Knowledge" principle, guaranteeing absolute privacy.</p>
+            </div>
+        </div>
+
+        <h2 class="comparison-title">The Truth About Our System</h2>
+        <div class="compare-grid">
+            
+            <div class="compare-col col-yes">
+                <div class="compare-header">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <h2>WHAT IT DOES HAVE</h2>
+                </div>
+                <ul class="compare-list">
+                    <li><i class="fa-solid fa-check"></i> <strong>Data-at-Rest Encryption:</strong> Transforms your images into binary streams impossible to read without authorization.</li>
+                    <li><i class="fa-solid fa-check"></i> <strong>Ironclad Authentication:</strong> Login system with <em>Salt</em> and <em>Pepper</em> against brute-force attacks.</li>
+                    <li><i class="fa-solid fa-check"></i> <strong>Direct Streaming:</strong> Decrypts your photos directly on your screen without leaving vulnerable traces on the server.</li>
+                    <li><i class="fa-solid fa-check"></i> <strong>Fail-Safe Network:</strong> Dual physical connections (LACP/PAgP) that keep the system alive even if a cable is cut.</li>
+                </ul>
+            </div>
+
+            <div class="compare-col col-no">
+                <div class="compare-header">
+                    <i class="fa-solid fa-circle-xmark"></i>
+                    <h2>WHAT IT DOES NOT HAVE</h2>
+                </div>
+                <ul class="compare-list">
+                    <li><i class="fa-solid fa-xmark"></i> <strong>Zero Backdoors:</strong> There is no magic button for administrators. Your account is yours alone.</li>
+                    <li><i class="fa-solid fa-xmark"></i> <strong>No Password Recovery:</strong> If you lose your password, you lose your photos. It is the price of true, unbreakable privacy.</li>
+                    <li><i class="fa-solid fa-xmark"></i> <strong>Zero Data Scanning:</strong> We do not read, analyze, or sell the content of your images.</li>
+                    <li><i class="fa-solid fa-xmark"></i> <strong>No External Interaction:</strong> The image server (VLAN 10) cannot initiate outbound internet connections; it is completely caged.</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="footer">
+            Integrative Project • Design and Implementation of Distributed Systems in Go and Python
+        </div>
+
+    </div>
+
+</body>
+</html>
